@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bầu Trời</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+overflow:hidden;
+transition:1s;
+}
+
+#sky{
+width:100vw;
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+#buttons{
+position:absolute;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+z-index:1000;
+}
+
+button{
+padding:10px 14px;
+margin:4px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+#sun,#moon{
+position:absolute;
+top:60px;
+right:80px;
+font-size:60px;
+transition:1s;
+}
+
+#moon{ display:none; }
+
+.cloud{
+position:absolute;
+font-size:55px;
+animation:move linear infinite;
+}
+
+@keyframes move{
+from{ left:-300px; }
+to{ left:110%; }
+}
+
+.snow,.drop{
+position:absolute;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{ transform:translateY(-50px); }
+100%{ transform:translateY(110vh); }
+}
+
+#ground{
+position:absolute;
+bottom:0;
+width:100%;
+height:120px;
+background:#4CAF50;
+transition:1s;
+}
+
+.snowGround{ background:white !important; }
+.hellGround{ background:#b30000 !important; }
+
+.person{
+position:absolute;
+bottom:115px;
+font-size:60px;
+display:none;
+}
+
+#tree{
+position:absolute;
+bottom:95px;
+left:50%;
+transform:translateX(-50%);
+font-size:70px;
+transition:1s;
+}
+
+/* 🔥 KHÓI HELL */
+.smoke{
+position:absolute;
+bottom:80px;
+width:25px;
+height:25px;
+background:rgba(0,0,0,0.35);
+border-radius:50%;
+filter:blur(2px);
+animation:rise linear infinite;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(0) scale(1);
+opacity:0.6;
+}
+100%{
+transform:translateY(-250px) scale(2.5);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="sky">
+
+<div id="buttons">
+<button onclick="mode('day')">☀️ SÁNG</button>
+<button onclick="mode('night')">🌙 ĐÊM</button>
+<button onclick="mode('winter')">❄️ ĐÔNG</button>
+<button onclick="mode('hell')">🔥 HELL</button>
+<button onclick="mode('rain')">🌧️ MƯA</button>
+</div>
+
+<div id="sun">☀️</div>
+<div id="moon">🌙</div>
+
+<div id="tree">🌳</div>
+
+<div id="snow1" class="person">⛄</div>
+<div id="snow2" class="person">⛄</div>
+<div id="snow3" class="person">⛄</div>
+
+<div id="ground"></div>
+
+</div>
+
+<script>
+
+const sky=document.getElementById("sky");
+
+let clouds=[], snow=[], rain=[], smoke=[];
+
+function clearAll(){
+clouds.forEach(e=>e.remove());
+snow.forEach(e=>e.remove());
+rain.forEach(e=>e.remove());
+smoke.forEach(e=>e.remove());
+
+clouds=[]; snow=[]; rain=[]; smoke=[];
+}
+
+/* ☁️ mây */
+function makeCloud(dark=false){
+for(let i=0;i<6;i++){
+let c=document.createElement("div");
+c.className="cloud";
+c.innerHTML="☁️";
+
+if(dark) c.style.filter="brightness(60%)";
+
+c.style.top=(20+Math.random()*300)+"px";
+c.style.left=(-300-Math.random()*800)+"px";
+
+c.style.animationDuration=(18+Math.random()*20)+"s";
+c.style.animationDelay=(-Math.random()*25)+"s";
+
+sky.appendChild(c);
+clouds.push(c);
+}
+}
+
+/* ❄️ tuyết */
+function makeSnow(){
+for(let i=0;i<45;i++){
+let s=document.createElement("div");
+s.className="snow";
+s.innerHTML="❄️";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(4+Math.random()*4)+"s";
+sky.appendChild(s);
+snow.push(s);
+}
+}
+
+/* 🌧️ mưa */
+function makeRain(){
+for(let i=0;i<60;i++){
+let d=document.createElement("div");
+d.className="drop";
+d.innerHTML="💧";
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=(2+Math.random()*2)+"s";
+sky.appendChild(d);
+rain.push(d);
+}
+}
+
+/* 🔥 KHÓI HELL */
+function makeSmoke(){
+for(let i=0;i<25;i++){
+let s=document.createElement("div");
+s.className="smoke";
+
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(3+Math.random()*4)+"s";
+s.style.animationDelay=(-Math.random()*5)+"s";
+
+sky.appendChild(s);
+smoke.push(s);
+}
+}
+
+function mode(t){
+
+clearAll();
+
+let sun=document.getElementById("sun");
+let moon=document.getElementById("moon");
+let tree=document.getElementById("tree");
+let ground=document.getElementById("ground");
+
+let s1=document.getElementById("snow1");
+let s2=document.getElementById("snow2");
+let s3=document.getElementById("snow3");
+
+sun.style.display="none";
+moon.style.display="none";
+tree.style.display="block";
+
+ground.classList.remove("snowGround");
+ground.classList.remove("hellGround");
+
+s1.style.display="none";
+s2.style.display="none";
+s3.style.display="none";
+
+tree.innerHTML="🌳";
+
+/* ☀️ SÁNG */
+if(t=="day"){
+document.body.style.background="#87ceeb";
+sun.style.display="block";
+sun.style.fontSize="60px";
+makeCloud();
+}
+
+/* 🌙 ĐÊM */
+if(t=="night"){
+document.body.style.background="#0b1a3a";
+moon.style.display="block";
+makeCloud(true);
+}
+
+/* ❄️ ĐÔNG */
+if(t=="winter"){
+document.body.style.background="#eaf6ff";
+tree.style.display="none";
+
+ground.classList.add("snowGround");
+
+s1.style.display="block";
+s2.style.display="block";
+s3.style.display="block";
+
+s1.style.left="30%";
+s2.style.left="50%";
+s3.style.left="70%";
+
+makeSnow();
+}
+
+/* 🔥 HELL + KHÓI */
+if(t=="hell"){
+document.body.style.background="#3b0000";
+
+sun.style.display="block";
+sun.style.fontSize="140px";
+sun.style.color="red";
+sun.style.textShadow="0 0 40px red";
+
+ground.classList.add("hellGround");
+
+tree.style.display="none";
+
+makeSmoke();
+}
+
+/* 🌧️ MƯA */
+if(t=="rain"){
+document.body.style.background="#5f8fb8";
+makeCloud();
+makeRain();
+tree.style.fontSize="90px";
+}
+
+}
+
+mode("day");
+
+</script>
+
+</body>
+</html>
